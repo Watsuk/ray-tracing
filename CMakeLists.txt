@@ -51,6 +51,7 @@ add_library(raytracer_core
     src/geometry/Ray.cpp
     src/geometry/Sphere.cpp
     src/geometry/plane.cpp
+    src/geometry/Triangle.cpp
     src/render/Camera.cpp
     src/colour/Colour.cpp
     src/render/trace.cpp
