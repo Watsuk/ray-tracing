@@ -44,6 +44,19 @@ if(NOT lodepng_POPULATED)
     )
 endif()
 
+# Fetch and configure stb (pinned version) for JPEG output and test decoding
+FetchContent_Declare(
+    stb
+    GIT_REPOSITORY https://github.com/nothings/stb.git
+    GIT_TAG        6b5799bae8a1fe3792691ef4b72ae26434c3e799
+)
+FetchContent_MakeAvailable(stb)
+
+add_library(stb INTERFACE)
+target_include_directories(stb SYSTEM INTERFACE
+    "${stb_SOURCE_DIR}"
+)
+
 # Core raytracer library (separates engine logic from CLI main for clean TDD)
 add_library(raytracer_core
     src/app.cpp
@@ -57,6 +70,7 @@ add_library(raytracer_core
     src/render/trace.cpp
     src/render/Image.cpp
     src/io/PngSaver.cpp
+    src/io/JpegSaver.cpp
     src/material/FlatShader.cpp
     src/material/LambertShader.cpp
     src/light/Light.cpp
@@ -72,6 +86,7 @@ target_include_directories(raytracer_core PUBLIC
 target_link_libraries(raytracer_core PUBLIC
     project_warnings
     lodepng
+    stb
 )
 
 # Main CLI executable
