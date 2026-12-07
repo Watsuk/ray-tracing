@@ -19,6 +19,7 @@ add_executable(raytracer_tests
     math/test_vector_subtraction.cpp
     math/test_vector_multiplication.cpp
     math/test_vector_dot.cpp
+    math/test_vector_cross.cpp
     math/test_vector_length.cpp
     math/test_vector_normalize.cpp
     colour/test_colour.cpp

@@ -17,6 +17,9 @@ public:
     // Dot product (scalar product)
     double dot(const Vector& other) const;
 
+    // Cross product (vector product)
+    Vector cross(const Vector& other) const;
+
     // Magnitude of the vector
     double length() const;
 
